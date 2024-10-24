@@ -9,7 +9,7 @@ This wiki contains
 * [data interpolation algorithm](#data-interpolation)
 
 ### $\color{#fc6c85}\mathrm{exchange \space grid}$
-
+![test test test](https://github.com/mlee03/FRE-NCtools/blob/wiki_test/.github/exchange_grid_picture.png)
 
 
 ### $\color{#fc6c85}\mathrm{fregrid\\_gpu \space overview}$
