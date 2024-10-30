@@ -27,13 +27,27 @@ v_j = \sum_i w_{ij}\space(v_i + \nabla v_i \dot \Delta r_{i}^{ij})
 ```
 takes into account first order contributions where $$\nabla v_i$$ is the gradient of $$v_i$$ and $$\Delta r_{i}^{ij}$$ is the centroid coordinate differences between input cell $$i$$ and exchange grid cell $$ij$$.  Second order remapping takes longer than first order remapping because of the additional centroid-related computations.
 
-## $\color{#fc6c85}\mathrm{fregrid\\_gpu \space overview}$
+## $\color{#fc6c85}\mathrm{fregrid\\_gpu \space}$
 
+## $\color{#fc6c85}\mathrm{setup\\_conserve\\_interp\\_gpu}$
+The following outlines the algorithm setup_conserve_interp_gpu function
 
+**for each output grid tile _otile_**
+* copy longitudinal and latitudinal grid points to device
+* compute and store output grid cell information in the _output_grid_cells_ struct on device.  Grid cell information are the cell vertices, cell area, longitudinal cell “center”, leftmost (lon_min), rightmost (lon_max), bottommost (lat_min), and topmost (lat_max) grid cell points
 
+    **for each input grid tile _itile_**
+    * copy longitudinal and latitudinal grid points to device
+    * compute input grid cell mask on device.  Input cell with mask value of 0 will be skipped during exchange grid generation.  Data for that input cell will not be remapped
+    * create _approx_nxcells_per_ij1_, _ij2_start_, and _ij2_end_ on the device.  These arrays will respectively hold the approximate number of exchange grid cells generated from parent input cell _ij1_, the first output cell index that overlaps with parent cell _ij1_, and the last output cell index that overlaps with parent cell _ij1_.  Values for these arrays will be computed in the function get_upbound_nxcells_2dx2d_gpu and will be used in create_xgrid_2dx2d_gpu
+    * call get_upbound_nxcells_2dx2d_gpu (see section for the algorithm) 
+    * call create_xgrid_2dx2d_order1 or create_xgrid_2dx2d_order2 to generate the exchange grid and store the information in the _interp_ struct
+    * Free and delete _itile_ arrays from device
+    * Free and delete _otile_ arrays from device 
+    * generate remap file
+    * check conservation.  The approximated output grid cell area computed from the exchange grid should fall within the specified range tolerance range of the actual output grid cell area
 
 ## $\color{#fc6c85}\mathrm{exchange \space grid \space creation}$
-
 
 ## $\color{#fc6c85}\mathrm{data \space interpolation}$
 
