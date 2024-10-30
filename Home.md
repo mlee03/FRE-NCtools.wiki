@@ -73,21 +73,20 @@ Store the last three values for each input grid cell <br/>
 return upbound_nxcells
 
 ### $\color{#fc6c85}\mathrm{create\\_xgrid\\_nxcells\\_2dx2d\\_gpu}$
-** for each input cell ij1 ** 
+**for each input cell _ij1_** 
 * get cell information (as listed in get_upbound_nxcells)
-* compute the index of the first exchange grid cell resulting from ij1 (approx_nxcells_b4_ij1)
-    ** for each output cell ij2 ranging from ij2_start[ij1] to ij2_end[ij1] **
+* compute the index of the first exchange grid cell resulting from ij1 (approx_nxcells_b4_ij1)<br/>
+    **for each output cell _ij2_ ranging from _ij2_start[ij1]_ to _ij2_end[ij1]_**
     * get ij2 cell information from output_grid_cell struct
-    * compare input and output cell vertices to see if cells overlap
-    * get the vertices and the area of the overlapping polygon 
-    * if the area of the exchange grid cell is larger than the threshold, store in temporary arrays
-          exchange grid cell area 
-    * parent cell indices
+    * if cells meet the overlap criteria 
+        * get the vertices and the area of the overlapping polygon 
+        * if the area of the exchange grid cell is larger than the threshold
+            * store in temporary arrays
+            * store exchange grid cell area 
+            * store parent cell indices
 
-for 2nd order, centroid values for the exchange grid, information to compute the input cell centroid values 
-copy only exchange grid data in the temporary arrays to interp struct
-compute the centroid distance (differences) between input and exchange grid.
-
+For conservative second order, centroid values for the exchange grid, information to compute the input cell centroid values 
+copy only exchange grid data in the temporary arrays to interp struct compute the centroid distance (differences) between input and exchange grid.
 
 ## $\color{#fc6c85}\mathrm{data \space interpolation}$
 
