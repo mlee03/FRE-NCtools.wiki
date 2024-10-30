@@ -31,13 +31,16 @@ takes into account first order contributions where $$\nabla v_i$$ is the gradien
 
 ## $\color{#fc6c85}\mathrm{setup\\_conserve\\_interp\\_gpu}$
 The following outlines the algorithm setup_conserve_interp_gpu function
+<pre>
+<b>for each output grid tile <i>otile</i></b>
+ copy longitudinal and latitudinal grid points to device
+ compute and store output grid cell information in the _output_grid_cells_ struct on device.  
+     Grid cell information are the cell vertices, cell area, longitudinal cell “center”, leftmost (lon_min), 
+     rightmost (lon_max), bottommost (lat_min), and topmost (lat_max) grid cell points
+    <b>for each input grid tile <i>itile</i></b>
+</pre>
 
-**for each output grid tile _otile_**
-* copy longitudinal and latitudinal grid points to device
-* compute and store output grid cell information in the _output_grid_cells_ struct on device.  Grid cell information are the cell vertices, cell area, longitudinal cell “center”, leftmost (lon_min), rightmost (lon_max), bottommost (lat_min), and topmost (lat_max) grid cell points
-
-    **for each input grid tile _itile_**
-    * copy longitudinal and latitudinal grid points to device
+    copy longitudinal and latitudinal grid points to device
     * compute input grid cell mask on device.  Input cell with mask value of 0 will be skipped during exchange grid generation.  Data for that input cell will not be remapped
     * create _approx_nxcells_per_ij1_, _ij2_start_, and _ij2_end_ on the device.  These arrays will respectively hold the approximate number of exchange grid cells generated from parent input cell _ij1_, the first output cell index that overlaps with parent cell _ij1_, and the last output cell index that overlaps with parent cell _ij1_.  Values for these arrays will be computed in the function get_upbound_nxcells_2dx2d_gpu and will be used in create_xgrid_2dx2d_gpu
     * call get_upbound_nxcells_2dx2d_gpu (see section for the algorithm) 
@@ -47,7 +50,27 @@ The following outlines the algorithm setup_conserve_interp_gpu function
     * generate remap file
     * check conservation.  The approximated output grid cell area computed from the exchange grid should fall within the specified range tolerance range of the actual output grid cell area
 
+
 ## $\color{#fc6c85}\mathrm{exchange \space grid \space creation}$
+Exchange grid is created by first calling _get_upbound_nxcells_2dx2d_gpu_ then _create_xgrid_2dx2d_order1/2.  The following outlines both algorithms.
+
+* ### $\color{#fc6c85}\mathrm{get\\_upbound\\_nxcells\\_2dx2d\\_gpu}$
+    \#pragma acc data present(long list of arrays that were copied over in setup_conserve_interp_gpu)  <br/>
+    \#pragma acc data copy (upbound_nxgrid) <br/>
+    \#pragma acc parallel loop reduction… <br/>
+    **for each input cell _ij1_**
+        * get input cell vertices, area computed from the cell vertices, cell longitudinal “center”, and leftmost (lon_min), rightmost (lon_max), bottomost (lat_min), and topmost (lat_max) coordinate values of the cell.
+         \#pragma acc loop reduction… <br/>
+          **for each output cell _ij2_**
+            * get ij2 cell information (same as above) for output cell stored in the output_grid_cells struct compare input and output cell vertices to see if cells overlap. 
+            * if cells meet the overlap criteria
+                * increment upbound_nxcells
+                * increment the count of exchange grid cells created from input cell ij1 (i_approx_xcells_per_ij1)
+                * keep track of the first output cell ij2 that overlaps with input cell ij1 (ij2_min)
+                * keep track of the last output cell ij2 that overlaps with input cell ij1 (ij2_max)
+Store the last three values for each input grid cell <br/>
+return upbound_nxcells
+
 
 ## $\color{#fc6c85}\mathrm{data \space interpolation}$
 
