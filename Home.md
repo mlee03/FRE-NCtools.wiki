@@ -88,5 +88,9 @@ return upbound_nxcells
 For conservative second order, centroid values for the exchange grid, information to compute the input cell centroid values 
 copy only exchange grid data in the temporary arrays to interp struct compute the centroid distance (differences) between input and exchange grid.
 
-## $\color{#fc6c85}\mathrm{data \space interpolation}$
+## $\color{#fc6c85}\mathrm{do\\_scalar\\_conserve\\_interp\\_gpu}$
+This function is called to remap variables for each timepoint and for each vertical level.  Do_scalar_conserve_interp_gpu consists of calls to get_input_area_weight and interp_data_order1 or interp_data_order2.  
 
+Get_input_area_weight is used to compute the denominator factor of the remapping weights which depends on the cell_methods metadata value of mean or sum (see Miguels doc)  If cell_methods is mean, the input field data are cell area-averaged values.  The grid cell areas that were used for averaging need to be provided for remapping.  In such case, the data needs to be un-averaged and then re-averaged with the grid cell areas computed with fregrid for consistency.  For cell_method value of sum, the data do not need to be manipulated and the denominator factor is simply the grid cell area computed from fregrid.  These factors are saved in the _input_area_weight_ and are used in the subsequently called interp_data_order1 or interp_data_order2.
+
+In interp_data_order1, remapped values are computed following the equation in blah section.  The remaining potion of do_scalar_conserve_interp handles the missing_value stuff and averages the output cell data with the cell area if the field metadata is mean.
