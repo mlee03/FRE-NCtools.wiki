@@ -1,4 +1,4 @@
-## $\color{#fc6c85}\mathrm{exchange \space grid}$
+### $\color{#fc6c85}\mathrm{exchange \space grid}$
 The most computationally intensive component of conservative remapping is the exchange grid creation.  The exchange grid consists of cells formed from the overlap between the input (source) and output (target) grid.  
 <p align="center">
 <img margin-left="auto" margin-right="auto" src="https://github.com/mlee03/FRE-NCtools/blob/wiki_test/.github/exchange_grid_picture.png">
@@ -15,4 +15,9 @@ The second order remapping scheme
 ```math
 v_j = \sum_i w_{ij}\space(v_i + \nabla v_i \dot \Delta r_{ij}) 
 ```
-takes into account the first order term in the series expansion where $$\nabla v_i$$ is the gradient of $$v_i$$ and $$\Delta r_{ij}$$ is the centroid coordinate differences between input cell $$i$$ and exchange cell $$ij$$. Second order remapping takes longer than first order remapping because of the additional computation required for the centroid-related term.
+takes into account the first order term in the series expansion where $$\nabla v_i$$ is the gradient of $$v_i$$ and $$\Delta r_{ij}$$ is the centroid coordinate differences between input cell $$i$$ and exchange cell $$ij$$. Second order remapping takes longer than first order remapping because of the additional computation required for the centroids.
+
+### $\color{#fc6c85}\mathrm{Additional \space Resources}$ 
+* [Jones, P.W.: First- and Second-Order Conservative Remapping Schemes for Grids in Spherical Coordinates, _Mon. Wea. Rev._, **127**, 2204-2210](https://journals.ametsoc.org/view/journals/mwre/127/9/1520-0493_1999_127_2204_fasocr_2.0.co_2.xml)
+
+* [Taylor, K. E.: Truly conserving with conservative remapping methods, _Geosci. Model Dev._, **17**, 415–430](https://gmd.copernicus.org/articles/17/415/2024/)
