@@ -1,4 +1,4 @@
-## [setup_conserve_interp_gpu](#setup-conserve-interp)
+## [Setup conserve interp gpu](#setup-conserve-interp)
 The following outlines the algorithm in the function _setup_conserve_interp_gpu_ 
 
 **for each output grid tile _otile_** 
