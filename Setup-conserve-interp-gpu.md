@@ -16,17 +16,11 @@ compute output grid cell vertices, area, longitudinal "center" leftmost (lon_min
 copy longitudinal and latitudinal grid points for input tile itile to GPU 
     * [get_input_grid_mask_acc](https://github.com/mlee03/FRE-NCtools/blob/master/tools/fregrid_acc/conserve_interp_acc.c#L635-L638):
 compute input grid cell mask on GPU.  Input cell with mask value of 0 will be skipped during exchange grid generation.  
-    * create arrays _approx_nxcells_per_ij1_, _ij2_start_, and _ij2_end_ on device.  These arrays will respectively hold the approximate number of exchange grid cells generated from parent input cell _ij1_, the first output cell index that overlaps with parent cell _ij1_, and the last output cell index that overlaps with parent cell _ij1_.  These array values will be computed in the function get_upbound_nxcells_2dx2d_gpu and will be used in create_xgrid_2dx2d_gpu
-    * call get_upbound_nxcells_2dx2d_gpu (see section sdfsd) 
-    * call either create_xgrid_2dx2d_order1_gpu or create_xgrid_2dx2d_order2_gpu and store exchange grid information in the _interp_ struct (see section sdfdf)
+    *   [create_upbound_nxcells_arrays_on_device_acc](https://github.com/NOAA-GFDL/FRE-NCtools/blob/main/tools/libfrencutils_acc/create_xgrid_acc.c#L34-L41): create arrays approx_nxcells_per_ij1, ij2_start, and ij2_end on device.  These arrays will respectively hold the approximate number of exchange grid cells generated from parent input cell ij1, the first output cell index that overlaps with parent cell ij1, and the last output cell index that overlaps with parent cell ij1.  
+    * [[get_upbound_nxcells_2dx2d_gpu | create-xgrid-gpu#get-upbound-nxcells]]  : see link
+    * [[get_xgrid_2dx2d_order1(2)_gpu | create-xgrid-gpu#create-xgrid]] : see link
+
 
 At the end of the function, only the _interp_ struct remains on the device.  Exchange grid information is written out to a remap NetCDF file and output grid area conservation is checked.
-
-$${\color{#fc6c85}\large{\<\>\<\>\<\>}}$$
-
-## [Exchange grid creation](#exchange-grid-creation)
-Exchange grid creation in fregrid_gpu differs from fregrid due to race conditions that exist in fregrid.  In fregrid_gpu, _get_upbound_nxcells_2dx2d_gpu_ is called to compute the array values for _approx_nxcells_per_ij1_, _ij2_start_, and _ij2_end_.  _approx_nxcells_per_ij1_ holds the maximum number of exchange grid cells that 
-
-Exchange grid is created with _get_upbound_nxcells_2dx2d_gpu_ and _create_xgrid_2dx2d_order1/2.  The following outlines both algorithms.
 
 $${\color{#fc6c85}\large{\<\>\<\>\<\>}}$$
