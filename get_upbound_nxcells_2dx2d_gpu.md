@@ -1,4 +1,4 @@
-### $\color{#fc6c85}\mathrm{get\\_upbound\\_nxcells\\_2dx2d\\_gpu}$
+## get_upbound_nxcells_2dx2d_gpu
 \#pragma acc data present(long list of arrays that were copied over in setup_conserve_interp_gpu)  <br/>
 \#pragma acc data copy (upbound_nxgrid) <br/>
 \#pragma acc parallel loop reduction… <br/>
@@ -15,7 +15,9 @@
 Store the last three values for each input grid cell <br/>
 return upbound_nxcells
 
-### $\color{#fc6c85}\mathrm{create\\_xgrid\\_nxcells\\_2dx2d\\_gpu}$
+$${\color{#fc6c85}\large{\*\*\*\*\*}}$$
+
+## create_xgrid_nxcells_2dx2d_gpu$
 **for each input cell _ij1_** 
 * get cell information (as listed in get_upbound_nxcells)
 * compute the index of the first exchange grid cell resulting from ij1 (approx_nxcells_b4_ij1)<br/>
@@ -28,5 +30,9 @@ return upbound_nxcells
             * store exchange grid cell area 
             * store parent cell indices
 
+$${\color{#fc6c85}\large{\*\*\*\*\*}}$$
+
 For conservative second order, centroid values for the exchange grid, information to compute the input cell centroid values 
 copy only exchange grid data in the temporary arrays to interp struct compute the centroid distance (differences) between input and exchange grid.
+
+$${\color{#fc6c85}\large{\*\*\*\*\*}}$$
