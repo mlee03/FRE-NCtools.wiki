@@ -23,8 +23,8 @@
 <details>
 <summary>$$\color{#fc6c85}\mathrm{\large{Get \space upbound \space nxcells \space 2dx2d \space gpu }}$$</summary>
 
-* [[Get upbound nxcells 2dx2d gpu | get-upbound-nxcells-2dx2d-gpu#get-upbound-nxcells-2dx2d-gpu]]
-* [[Create xgrid 2dx2d gpu | get-upbound-nxcells-2dx2d-gpu#create-xgrid-nxcells-2dx2d-gpu]]
+* [[Get upbound nxcells 2dx2d gpu | create-xgrid-gpu#get-upbound-nxcells]]
+* [[Create xgrid 2dx2d gpu | create-xgrid-gpuu#create-xgrid]]
 
 </details>
 
