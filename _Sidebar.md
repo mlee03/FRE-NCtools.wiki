@@ -21,7 +21,7 @@
 </details>
 
 <details>
-<summary>$$\color{#fc6c85}\mathrm{\large{Get \space upbound \space nxcells \space 2dx2d \space gpu }}$$</summary>
+<summary>$$\color{#fc6c85}\mathrm{\large{Create \space \xgrid \space gpu }}$$</summary>
 
 * [[Get upbound nxcells 2dx2d gpu | create-xgrid-gpu#get-upbound-nxcells]]
 * [[Create xgrid 2dx2d gpu | create-xgrid-gpuu#create-xgrid]]
