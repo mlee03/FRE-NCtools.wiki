@@ -1,4 +1,4 @@
-### $\color{#fc6c85}\mathrm{exchange \space grid}$
+### $\color{#fc6c85}\mathrm{exchange \space grid \space definition}$
 The most computationally intensive component of conservative remapping is the exchange grid creation.  The exchange grid consists of cells formed from the overlap between the input (source) and output (target) grid.  
 <p align="center">
 <img margin-left="auto" margin-right="auto" src="https://github.com/mlee03/FRE-NCtools/blob/wiki_test/.github/exchange_grid_picture.png">
