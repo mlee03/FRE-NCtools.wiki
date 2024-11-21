@@ -19,8 +19,9 @@ compute input grid cell mask on GPU.  Input cell with mask value of 0 will be sk
     *   [create_upbound_nxcells_arrays_on_device_acc](https://github.com/NOAA-GFDL/FRE-NCtools/blob/main/tools/libfrencutils_acc/create_xgrid_acc.c#L34-L41): create arrays approx_nxcells_per_ij1, ij2_start, and ij2_end on device.  These arrays will respectively hold the approximate number of exchange grid cells generated from parent input cell ij1, the first output cell index that overlaps with parent cell ij1, and the last output cell index that overlaps with parent cell ij1.  
     * [[get_upbound_nxcells_2dx2d_gpu | create-xgrid-gpu#get-upbound-nxcells]]  : see link
     * [[get_xgrid_2dx2d_order1(2)_gpu | create-xgrid-gpu#create-xgrid]] : see link
-
-
-At the end of the function, only the _interp_ struct remains on the device.  Exchange grid information is written out to a remap NetCDF file and output grid area conservation is checked.
+    * [delete array pointers on device](https://github.com/NOAA-GFDL/FRE-NCtools/blob/main/tools/fregrid_acc/conserve_interp_acc.c#L129-L131)
+* [delete array pointers on device](https://github.com/NOAA-GFDL/FRE-NCtools/blob/main/tools/fregrid_acc/conserve_interp_acc.c#L135-L136):  Only the Interp struct remains on the device now. 
+* [write_remap_file](https://github.com/NOAA-GFDL/FRE-NCtools/blob/main/tools/fregrid_acc/conserve_interp_acc.c#L253-L254) : Update Interp struct on CPU and write remap file.
+* [check_area_conservation](https://github.com/NOAA-GFDL/FRE-NCtools/blob/main/tools/fregrid_acc/conserve_interp_acc.c#L415-L416): check output area conservation if CHECK_CONSERVE is turned on 
 
 $${\color{#fc6c85}\large{\<\>\<\>\<\>}}$$
