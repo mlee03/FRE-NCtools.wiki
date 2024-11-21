@@ -5,13 +5,13 @@ The following outlines the algorithm.
 
 $${\color{#fc6c85}\large{\<\>\<\>\<\>}}$$
 
-:   $${\color{#fc6c85}\mathrm{\Large{for \space each \space output \space grid \space tile \space otile}}}$$ 
+**for each output grid tile otile**  
 * [copy_grid_to_device_acc](https://github.com/NOAA-GFDL/FRE-NCtools/blob/main/tools/fregrid_acc/interp_utils_acc.c#L30): 
 copy longitudinal and latitudinal grid points for output tile otile to GPU 
 * [get_grid_cell_struct_acc](https://github.com/NOAA-GFDL/FRE-NCtools/blob/main/tools/libfrencutils_acc/create_xgrid_utils_acc.c#L646-L647):
 compute output grid cell vertices, area, longitudinal "center" leftmost (lon_min), rightmost (lon_max), bottommost (lat_min), and topmost (lat_max) vertices; and store information in the output_grid_cells struct.
 
-    : $${\color{#fc6c85}\mathrm{\Large{for \space each \space input \space grid \space tile \space itile}}}$$ 
+    **for each input grid tile itile**
     * [copy_grid_to_device_acc](https://github.com/NOAA-GFDL/FRE-NCtools/blob/main/tools/fregrid_acc/interp_utils_acc.c#L30): 
 copy longitudinal and latitudinal grid points for input tile itile to GPU 
     * [get_input_grid_mask_acc](https://github.com/mlee03/FRE-NCtools/blob/master/tools/fregrid_acc/conserve_interp_acc.c#L635-L638):
