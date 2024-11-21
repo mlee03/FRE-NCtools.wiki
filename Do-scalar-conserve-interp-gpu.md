@@ -4,7 +4,7 @@ The function [do_scalar_conserve_interp_gpu](https://github.com/NOAA-GFDL/FRE-NC
 
 $${\color{#fc6c85}\large{\<\>\<\>\<\>}}$$
 
-## [get_input_area_weight](#get-input-area-weight)
+## [get input area weight](#get-input-area-weight)
 The function [get_input_area_weight](https://github.com/NOAA-GFDL/FRE-NCtools/blob/main/tools/fregrid_acc/conserve_interp_acc.c#L635) returns the pointer array input_area_weight and the array fractional values depends on the value of cell_methods.  As detailed in the document linked [here](https://github.com/NOAA-GFDL/FRE-NCtools/blob/main/docs/remapping_algorithm_cell_methods_measures.pdf), if cell_methods == mean, the input field data had been averaged over the cell area.  To get the total cell value, the data needs to be un-averaged by multiplying the input field data with the input grid cell areas that were used for the averaging.  These area values should be provided by the user.  Such considerations are not necessary for cell_methods == sum.  The numerator for input_area_weight will either be one or input grid cell area.  The denominator factor will hold the denominator factor of the remapping weights, the input grid cell area computed in setup_conserve_interp using the same method to compute the exchange grid cell area.
 
 $${\color{#fc6c85}\large{\<\>\<\>\<\>}}$$
