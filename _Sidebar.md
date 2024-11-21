@@ -6,6 +6,14 @@
 </details>
 
 <details>
+<summary>$$\color{#fc6c85\mathrm{\large{Exchange \space grid}}</summary>
+
+* [[Exchange grid definition | Exchange-grid#exchange-grid-definition]]
+* [[Remapping | Remapping#remapping]]
+* [[Additional resources | additiona-resources#additional-resources]]
+</details>
+
+<details>
 <summary>$$\color{#fc6c85}\mathrm{\large{Setup \space conserve \space interp}}$$</summary>
 
 * [[Setup conserve interp gpu | setup-conserve-interp-gpu#setup-conserve-interp-gpu]]
