@@ -5,7 +5,7 @@ The most computationally intensive component of conservative remapping is the ex
 </p>
 In the figure above where the black squares are the output grid cells and the pink squares are the input grid cells, the overlapping polygon formed from the vertices of the output and input grid cells are the exchange grid cells (colored boxes).  
 
-$${\color{#fc6c85}\large{\*\*\*}}$$
+$${\color{#fc6c85}\large{\*\*\*\*\*}}$$
 
 
 ## Remapping
@@ -21,11 +21,11 @@ v_j = \sum_i w_{ij}\space(v_i + \nabla v_i \dot \Delta r_{ij})
 ```
 takes into account the first order term in the series expansion where $$\nabla v_i$$ is the gradient of $$v_i$$ and $$\Delta r_{ij}$$ is the centroid coordinate differences between input cell $$i$$ and exchange cell $$ij$$. Second order remapping takes longer than first order remapping because of the additional computation required for the centroids.
 
-$${\color{#fc6c85}\large{\*\*\*}}$$
+$${\color{#fc6c85}\large{\*\*\*\*\*}}$$
 
 ## Additional resources 
 * [Jones, P.W.: First- and Second-Order Conservative Remapping Schemes for Grids in Spherical Coordinates, _Mon. Wea. Rev._, **127**, 2204-2210](https://journals.ametsoc.org/view/journals/mwre/127/9/1520-0493_1999_127_2204_fasocr_2.0.co_2.xml)
 
 * [Taylor, K. E.: Truly conserving with conservative remapping methods, _Geosci. Model Dev._, **17**, 415–430](https://gmd.copernicus.org/articles/17/415/2024/)
 
-$${\color{#fc6c85}\large{\*\*\*}}$$
+$${\color{#fc6c85}\large{\*\*\*\*\*}}$$
