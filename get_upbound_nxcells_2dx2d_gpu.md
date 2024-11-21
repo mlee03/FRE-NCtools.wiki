@@ -15,7 +15,7 @@
 Store the last three values for each input grid cell <br/>
 return upbound_nxcells
 
-$${\color{#fc6c85}\large{\*\*\*\*\*}}$$
+$${\color{#fc6c85}\large{\<\>\<\>\<\>}}$$
 
 ## [create_xgrid_nxcells_2dx2d_gpu](#create-xgrid-nxcells)
 **for each input cell _ij1_** 
@@ -30,9 +30,9 @@ $${\color{#fc6c85}\large{\*\*\*\*\*}}$$
             * store exchange grid cell area 
             * store parent cell indices
 
-$${\color{#fc6c85}\large{\*\*\*\*\*}}$$
+$${\color{#fc6c85}\large{\<\>\<\>\<\>}}$$
 
 For conservative second order, centroid values for the exchange grid, information to compute the input cell centroid values 
 copy only exchange grid data in the temporary arrays to interp struct compute the centroid distance (differences) between input and exchange grid.
 
-$${\color{#fc6c85}\large{\*\*\*\*\*}}$$
+$${\color{#fc6c85}\large{\<\>\<\>\<\>}}$$
