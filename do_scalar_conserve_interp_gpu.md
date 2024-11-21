@@ -1,16 +1,16 @@
 
-### do_scalar_conserve_interp_gpu
+## do_scalar_conserve_interp_gpu
 The function [do_scalar_conserve_interp_gpu](https://github.com/NOAA-GFDL/FRE-NCtools/blob/main/tools/fregrid_acc/conserve_interp_acc.c#L466) remaps variables for each time point, for each vertical level.  Following fregrid, fregrid_gpu only regrids data with cell_methods metadata value of sum or mean.  Do_scalar_conserve_interp_gpu consists of calls to the function get_input_area_weight and the function interp_data_order1 or interp_data_order2.  The latter portion of the function properly handles MISSING_VALUE data as well as averaging output data over the output grid cell area for cell_methods == mean.
 
 
 $${\color{#fc6c85}\large{\*\*\*}}$$
 
-### get_input_area_weight
+## get_input_area_weight
 The function [get_input_area_weight](https://github.com/NOAA-GFDL/FRE-NCtools/blob/main/tools/fregrid_acc/conserve_interp_acc.c#L635) returns the pointer array input_area_weight and the array fractional values depends on the value of cell_methods.  As detailed in the document linked [here](https://github.com/NOAA-GFDL/FRE-NCtools/blob/main/docs/remapping_algorithm_cell_methods_measures.pdf), if cell_methods == mean, the input field data had been averaged over the cell area.  To get the total cell value, the data needs to be un-averaged by multiplying the input field data with the input grid cell areas that were used for the averaging.  These area values should be provided by the user.  Such considerations are not necessary for cell_methods == sum.  The numerator for input_area_weight will either be one or input grid cell area.  The denominator factor will hold the denominator factor of the remapping weights, the input grid cell area computed in setup_conserve_interp using the same method to compute the exchange grid cell area.
 
 $${\color{#fc6c85}\large{\*\*\*}}$$
 
-### interp_data_order1(2)}$
+## interp_data_order1(2)
 
 The function [interp_data_order1](https://github.com/NOAA-GFDL/FRE-NCtools/blob/main/tools/fregrid_acc/conserve_interp_acc.c#L672) for the first order scheme and [interp_data_order2](https://github.com/NOAA-GFDL/FRE-NCtools/blob/main/tools/fregrid_acc/conserve_interp_acc.c#L708) for the second order scheme finally remaps the data following the equation in blah.  The [atomic update](https://github.com/NOAA-GFDL/FRE-NCtools/blob/main/tools/fregrid_acc/conserve_interp_acc.c#L699-L702) usage resolves the race condition resulting from more than one input grid cell overlapping with the output grid cell.
 
