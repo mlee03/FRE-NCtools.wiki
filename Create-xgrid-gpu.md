@@ -1,8 +1,5 @@
 ## [Get upbound nxcells 2dx2d gpu](#get-upbound-nxcells)
-\#pragma acc data present(long list of arrays that were copied over in setup_conserve_interp_gpu)  <br/>
-\#pragma acc data copy (upbound_nxgrid) <br/>
-\#pragma acc parallel loop reduction… <br/>
-**for each input cell _ij1_**
+**for each input cell ij1**
 * get input cell vertices, area computed from the cell vertices, cell longitudinal “center”, and leftmost (lon_min), rightmost (lon_max), bottomost (lat_min), and topmost (lat_max) coordinate values of the cell.
     \#pragma acc loop reduction… <br/>
     **for each output cell _ij2_**
