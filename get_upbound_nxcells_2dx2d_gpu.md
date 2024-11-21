@@ -17,7 +17,7 @@ return upbound_nxcells
 
 $${\color{#fc6c85}\large{\*\*\*\*\*}}$$
 
-## create_xgrid_nxcells_2dx2d_gpu$
+## [create_xgrid_nxcells_2dx2d_gpu](#create-xgrid-nxcells)
 **for each input cell _ij1_** 
 * get cell information (as listed in get_upbound_nxcells)
 * compute the index of the first exchange grid cell resulting from ij1 (approx_nxcells_b4_ij1)<br/>
