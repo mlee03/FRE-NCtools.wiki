@@ -1,4 +1,4 @@
-## $\color{#fc6c85}\mathrm{setup\\_conserve\\_interp\\_gpu}$
+## [setup_conserve_interp_gpu](#setup-conserve-interp)
 The following outlines the algorithm in the function _setup_conserve_interp_gpu_ 
 
 **for each output grid tile _otile_** 
@@ -15,7 +15,11 @@ The following outlines the algorithm in the function _setup_conserve_interp_gpu_
 
 At the end of the function, only the _interp_ struct remains on the device.  Exchange grid information is written out to a remap NetCDF file and output grid area conservation is checked.
 
-## $\color{#fc6c85}\mathrm{exchange \space grid \space creation}$
+$${\color{#fc6c85}\large{\*\*\*\*\*}}$$
+
+## [Exchange grid creation](#exchange-grid-creation)
 Exchange grid creation in fregrid_gpu differs from fregrid due to race conditions that exist in fregrid.  In fregrid_gpu, _get_upbound_nxcells_2dx2d_gpu_ is called to compute the array values for _approx_nxcells_per_ij1_, _ij2_start_, and _ij2_end_.  _approx_nxcells_per_ij1_ holds the maximum number of exchange grid cells that 
 
 Exchange grid is created with _get_upbound_nxcells_2dx2d_gpu_ and _create_xgrid_2dx2d_order1/2.  The following outlines both algorithms.
+
+$${\color{#fc6c85}\large{\*\*\*\*\*}}$$
