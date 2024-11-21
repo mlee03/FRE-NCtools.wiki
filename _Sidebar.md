@@ -6,7 +6,7 @@
 </details>
 
 <details>
-<summary>$$\color{#fc6c85\mathrm{\large{Exchange \space grid}}</summary>
+<summary>$$\color{#fc6c85\mathrm{\large{Exchange \space grid}}$$</summary>
 
 * [[Exchange grid definition | Exchange-grid#exchange-grid-definition]]
 * [[Remapping | Remapping#remapping]]
