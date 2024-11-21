@@ -5,13 +5,17 @@ The following outlines the algorithm.
 
 $${\color{#fc6c85}\large{\<\>\<\>\<\>}}$$
 
-` ` $${\color{#fc6c85}\mathrm{\large{for \space each \space output \space grid \space tile \space otile}}}$$ 
-* copy longitudinal and latitudinal grid points for output tile otile to GPU 
-* compute and store output grid cell information in output_grid_cells struct on GPU.  This information consists of cell vertices, cell area, longitudinal cell “center”, leftmost (lon_min), rightmost (lon_max), bottommost (lat_min), and topmost (lat_max) grid cell vertices.
+:   $${\color{#fc6c85}\mathrm{\Large{for \space each \space output \space grid \space tile \space otile}}}$$ 
+* [copy_grid_to_device_acc](https://github.com/NOAA-GFDL/FRE-NCtools/blob/main/tools/fregrid_acc/interp_utils_acc.c#L30): 
+copy longitudinal and latitudinal grid points for output tile otile to GPU 
+* [get_grid_cell_struct_acc](https://github.com/NOAA-GFDL/FRE-NCtools/blob/main/tools/libfrencutils_acc/create_xgrid_utils_acc.c#L646-L647):
+compute output grid cell vertices, area, longitudinal "center" leftmost (lon_min), rightmost (lon_max), bottommost (lat_min), and topmost (lat_max) vertices; and store information in the output_grid_cells struct.
 
-    ` ` $${\color{#fc6c85}\mathrm{\large{for \space each \space input \space grid \space tile \space itile}}}$$ 
-    * copy longitudinal and latitudinal grid points on _itile_ to device
-    * compute input grid cell mask on device.  Input cell with mask value of 0 will be skipped during exchange grid generation.  Data for that input cell will not be remapped
+    : $${\color{#fc6c85}\mathrm{\Large{for \space each \space input \space grid \space tile \space itile}}}$$ 
+    * [copy_grid_to_device_acc](https://github.com/NOAA-GFDL/FRE-NCtools/blob/main/tools/fregrid_acc/interp_utils_acc.c#L30): 
+copy longitudinal and latitudinal grid points for input tile itile to GPU 
+    * [get_input_grid_mask_acc](https://github.com/mlee03/FRE-NCtools/blob/master/tools/fregrid_acc/conserve_interp_acc.c#L635-L638):
+compute input grid cell mask on GPU.  Input cell with mask value of 0 will be skipped during exchange grid generation.  
     * create arrays _approx_nxcells_per_ij1_, _ij2_start_, and _ij2_end_ on device.  These arrays will respectively hold the approximate number of exchange grid cells generated from parent input cell _ij1_, the first output cell index that overlaps with parent cell _ij1_, and the last output cell index that overlaps with parent cell _ij1_.  These array values will be computed in the function get_upbound_nxcells_2dx2d_gpu and will be used in create_xgrid_2dx2d_gpu
     * call get_upbound_nxcells_2dx2d_gpu (see section sdfsd) 
     * call either create_xgrid_2dx2d_order1_gpu or create_xgrid_2dx2d_order2_gpu and store exchange grid information in the _interp_ struct (see section sdfdf)
