@@ -1,5 +1,5 @@
 
-## [do_scalar_conserve_interp_gpu](#do-scalar-conserve-interp)
+## [do scalar conserve interp gpu](#do-scalar-conserve-interp)
 The function [do_scalar_conserve_interp_gpu](https://github.com/NOAA-GFDL/FRE-NCtools/blob/main/tools/fregrid_acc/conserve_interp_acc.c#L466) remaps variables for each time point, for each vertical level.  Following fregrid, fregrid_gpu only regrids data with cell_methods metadata value of sum or mean.  Do_scalar_conserve_interp_gpu consists of calls to the function get_input_area_weight and the function interp_data_order1 or interp_data_order2.  The latter portion of the function properly handles MISSING_VALUE data as well as averaging output data over the output grid cell area for cell_methods == mean.
 
 $${\color{#fc6c85}\large{\<\>\<\>\<\>}}$$
