@@ -54,4 +54,14 @@ For the second order conservative method, additional steps to compute the centro
 
 Lastly, exchange grid information are not initially stored in the Interp struct.  Data is temporarily stored in the arrays allocated to be the size of upbound_nxcells and not all array elements hold exchange grid information.  The data needs to be parsed and transferred over to the Interp struct afterwards in the function [copy_data_to_interp_on_device_acc](https://github.com/NOAA-GFDL/FRE-NCtools/blob/main/tools/libfrencutils_acc/create_xgrid_utils_acc.c#L791C6-L794)
 
+Diagram illustrating the overlap conditions as done [here](https://github.com/NOAA-GFDL/FRE-NCtools/blob/main/tools/libfrencutils_acc/create_xgrid_acc.c#L93-L94)
+<p align="center">
+<img margin-left="auto" margin-right="auto" src="https://github.com/mlee03/FRE-NCtools/blob/wiki_test/.github/overlap_pic.png">
+</p>
+
+Diagram illustrating how the rotate variable is used [here](https://github.com/NOAA-GFDL/FRE-NCtools/blob/main/tools/libfrencutils_acc/create_xgrid_acc.c#L93-L94)
+<p align="center">
+<img margin-left="auto" margin-right="auto" src="https://github.com/mlee03/FRE-NCtools/blob/wiki_test/.github/rotation_pic.png">
+</p>
+
 $${\color{#fc6c85}\large{\<\>\<\>\<\>}}$$
