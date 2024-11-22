@@ -13,7 +13,7 @@ $$\color{#fc6c85}\large{\text{\\#pragma acc parallel loop...}}$$<br/>
     * get ij2 cell information (same as above) stored in the output_grid_cells struct 
     * compare input and output cell vertices to see if cells overlap LINK. 
     * if cells meet the overlap criteria
-        * increment upbound_nxcells
+        * upbound_nxcells++
         * increment the count of exchange grid cells created from input cell ij1 (i_approx_xcells_per_ij1)
         * keep track of the first output cell ij2 that overlaps with input cell ij1 (ij2_min)
         * keep track of the last output cell ij2 that overlaps with input cell ij1 (ij2_max)
@@ -48,10 +48,10 @@ return nxgrid;
 $${\color{#fc6c85}\large{\<\>\<\>\<\>}}$$
 
 ## [Additional information](#additional-information)
+The number of exchange grid cells approximated from get_upbound_nxcells_2dx2d_gpu will be an upper bound to the actual number nxgrid.  Get_upbound_nxcells_2dx2d_gpu only checks to see if the input and output grid cells overlap.  It does not check to see if the overlapping area is significant enough and is above the threshold set as AREA_RATIO_THRESH.  Thus not all exchange grid cells counted in upbound_nxgrid_2dx2d_gpu will be considered an exchange in create_xgrid_2dx2d_gpu.          
 
+For the second order conservative method, additional steps to compute the centroid values of the input grid cells and exchange grid cells are required and are not shown in the above outline.
 
-
-For conservative second order, centroid values for the exchange grid, information to compute the input cell centroid values 
-copy only exchange grid data in the temporary arrays to interp struct compute the centroid distance (differences) between input and exchange grid.
+Lastly, exchange grid information are not initially stored in the Interp struct.  Data is temporarily stored in the arrays allocated to be the size of upbound_nxcells and not all array elements hold exchange grid information.  The data needs to be parsed and transferred over to the Interp struct afterwards in the function [copy_data_to_interp_on_device_acc](https://github.com/NOAA-GFDL/FRE-NCtools/blob/main/tools/libfrencutils_acc/create_xgrid_utils_acc.c#L791C6-L794)
 
 $${\color{#fc6c85}\large{\<\>\<\>\<\>}}$$
