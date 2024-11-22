@@ -17,14 +17,16 @@
 <summary>$$\color{#fc6c85}\mathrm{\large{Setup \space conserve \space interp}}$$</summary>
 
 * [[Setup conserve interp gpu | setup-conserve-interp-gpu#setup-conserve-interp-gpu]]
-* [[Exchange grid creation |setup-conserve-interp-gpu#exchange-grid-creation]]
+* [[CPU/GPU algorithm differences | setup-cosnerve-interp-gpu#algorithm-changes]]
+* [[Algorithm overview |setup-conserve-interp-gpu#algorithm-overview]]
 </details>
 
 <details>
-<summary>$$\color{#fc6c85}\mathrm{\large{Create \space xgrid \space gpu }}$$</summary>
-
-* [[Get upbound nxcells 2dx2d gpu | create-xgrid-gpu#get-upbound-nxcells]]
-* [[Create xgrid 2dx2d gpu | create-xgrid-gpuu#create-xgrid]]
+<summary>$$\color{#fc6c85}\mathrm{\large{Creating \space \the \space xgrid \space gpu }}$$</summary>
+* [[Creating the exchange grid | creating-the-exchange-grid-gpu#creating-the-exchange-grid]]
+* [[Get upbound nxcells 2dx2d gpu | create-xgrid-gpu#get-upbound-algorithm-overview]]
+* [[Create xgrid 2dx2d gpu | create-xgrid-gpu#create-xgrid-algorithm]]
+* [[Additional information | create-xgrid-gpu#additional-information]]
 
 </details>
 
