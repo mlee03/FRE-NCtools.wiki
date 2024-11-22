@@ -1,4 +1,4 @@
-## [Setup conserve interp gpu](#setup-conserve-interp)
+## [Setup conserve interp gpu](#setup-conserve-interp-gpu)
 [Setup_conserve_interp_gpu](https://github.com/NOAA-GFDL/FRE-NCtools/blob/main/tools/fregrid_acc/conserve_interp_acc.c#L40-L41) populates the Interp struct that holds the exchange grid information. The Interp struct is used in [[do_conserve_interp_order1(2) | do-conserve-interp-gpu#interp-data]] for data remapping.  If a remap file has been provided by the user, setup_conserve_interp_gpu reads in the remap file and transfers the data to GPU.  If a remap is not provided, setup_conserve_interp_gpu transfers the grid to GPU, creates the exchange grid, populates the Interp struct, and writes out the remap file for future use.
 
 $${\color{#fc6c85}\large{\<\>\<\>\<\>}}$$
