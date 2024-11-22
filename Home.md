@@ -12,7 +12,7 @@ $${\color{#fc6c85}\large{\<\>\<\>\<\>}}$$
 
 This wiki explains the main conservative remapping algorithms in fregrid_gpu and is divided into following sections:
 
-* [[Exchange Grid]] 
+* [[Exchange grid]] 
 * [[Setup conserve interp gpu]] 
 * [[Create xgrid gpu]]
 * [[Do scalar conserve interp gpu]]
