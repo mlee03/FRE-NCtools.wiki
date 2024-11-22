@@ -10,7 +10,7 @@ The main program in fregrid_gpu is very similar to the original [fregrid](https:
 
 $${\color{#fc6c85}\large{\<\>\<\>\<\>}}$$
 
-This wiki explains the main conservative remapping algorithms in fregrid_gpu and is divided into following sections:
+This wiki explains the key conservative remapping algorithms in fregrid_gpu and is divided into following sections:
 
 * [[Exchange grid]] 
 * [[Setup conserve interp gpu]] 
