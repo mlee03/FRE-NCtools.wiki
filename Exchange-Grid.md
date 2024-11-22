@@ -3,7 +3,7 @@ The most computationally intensive component of conservative remapping is the ex
 <p align="center">
 <img margin-left="auto" margin-right="auto" src="https://github.com/mlee03/FRE-NCtools/blob/wiki_test/.github/exchange_grid_picture.png">
 </p>
-In the figure above where the black squares are the output grid cells and the pink squares are the input grid cells, the polygons formed by the overlapping input and output grid cells are the exchange grid cells (colored boxes).  
+In the figure above where the black squares are the output grid cells and the pink squares are the input grid cells, the polygons formed by the overlapping input and output grid cells (colored boxes) are the exchange grid cells.  
 
 $${\color{#fc6c85}\large{\<\>\<\>\<\>}}$$
 
