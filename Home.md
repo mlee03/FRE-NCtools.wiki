@@ -1,7 +1,7 @@
 
 ## [Introduction](#introduction)
 [Fregrid_gpu](https://github.com/NOAA-GFDL/FRE-NCtools/blob/main/tools/fregrid_acc/fregrid_acc.c) a post-processing tool available as part of [FRE-NCTools](https://github.com/NOAA-GFDL/FRE-NCtools/tree/main).  It is used to remap data from an input grid to an output grid with 
-offloading capabilities to GPU via OpenACC implementation.  Fregrid currently supports the conservative remapping schemes. 
+offloading capabilities to GPUs via OpenACC implementation.  Fregrid_gpu currently supports the conservative remapping schemes. 
 
 $${\color{#fc6c85}\large{\<\>\<\>\<\>}}$$
 
