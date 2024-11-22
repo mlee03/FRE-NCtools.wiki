@@ -6,17 +6,15 @@ offloading capabilities to GPUs via OpenACC implementation.  Fregrid_gpu current
 $${\color{#fc6c85}\large{\<\>\<\>\<\>}}$$
 
 ## [Algorithm Overview](#algorithm-overview)
-The main program in fregrid_gpu is very similar to the original fregrid program.
-
-Two main functions are called in fregrid_gpu: [setup_conserve_interp_gpu](https://github.com/NOAA-GFDL/FRE-NCtools/blob/main/tools/fregrid_acc/fregrid_acc.c#L917) and [do_scalar_interp_gpu](https://github.com/NOAA-GFDL/FRE-NCtools/blob/main/tools/fregrid_acc/fregrid_acc.c#L975-L976).  Setup_conserve_interp_gpu follows two different paths depending on the presence of a remap file.  If a remap file is not provided by the user, grid data is transferred to the GPU and exchange grid is computed on the GPU.  Then the resulting exchange grid information is saved to a remap file as a NetCDF file.  If a remap file has been provided, setup_conserve_interp_gpu reads and transfers the exchange grid information to GPU.  Setup_conserve_interp_gpu must be called before do_scalar_interp_gpu.  In do_scapar_interp_gpu, the data on the input grid is remapped to the output grid.
+The main program in fregrid_gpu is very similar to the original [fregrid](https://github.com/NOAA-GFDL/FRE-NCtools/blob/main/tools/fregrid/fregrid.c) program.  For a typical run, users provide these main command line arguments: interp_method; input mosaic file; output mosaic file or nlon and nlat for on-the-fly output grid generation; input data files, name of the output data file that will be generated; scalar or vector fields to remap; and the name of the remap file to be written out or to be read in if it is present in the input directory.  Fregrid_gpu parses the arguments, sets appropriate flags, and allocates necessary arrays.  Mosaic and grid files are read in or computed on-the-fly for latxlon output grids, and stored in Grid_config structs.  Grid cell areas are computed.  Input field metadata are read in and stored.  Output field metadata are set.  Then [[setup_conserve_interp | setuup-conserve-interp-gpu#setup-conserve-interp]] is called to populate the Interp struct where Interp contains the exchange grid information.  Afterwards, for each time point, for each variable, and for each vertical level, [[do_scalar_conserve_interp_gpu | do-scalar-conserve-interp-gpu#do-scalar-conserve-interp]] is called where Interp is used to interpolate data.  
 
 $${\color{#fc6c85}\large{\<\>\<\>\<\>}}$$
 
 This wiki explains the main conservative remapping algorithms in fregrid_gpu and is divided into following sections:
 
 * [[Exchange Grid]] 
-* [[setup_conserve_interp_gpu]] 
-* [[get_upbound_nxcells_2dx2d_gpu]]
-* [[do_scapar_conserve_interp_gpu]]
+* [[Setup conserve interp gpu]] 
+* [[Create xgrid gpu]]
+* [[Do scalar conserve interp gpu]]
 
 $${\color{#fc6c85}\large{\<\>\<\>\<\>}}$$
