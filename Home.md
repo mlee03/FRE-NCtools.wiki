@@ -14,7 +14,7 @@ This wiki explains the key conservative remapping algorithms in fregrid_gpu and 
 
 * [[Exchange grid]] 
 * [[Setup conserve interp gpu]] 
-* [[Create xgrid gpu]]
+* [[Creating the xgrid gpu]]
 * [[Do scalar conserve interp gpu]]
 
 $${\color{#fc6c85}\large{\<\>\<\>\<\>}}$$
