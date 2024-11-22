@@ -1,33 +1,55 @@
-## [Get upbound nxcells 2dx2d gpu](#get-upbound-nxcells)
+## [Creating the exchange grid](#get-upbound-nxcells)
+Get_upbound_nxcells_2dx2d_gpu needs to be called before create_xgrid_2dx2d_gpu.  This function provides the size of the arrays that need to be malloc-ed for create_xgrid_2dx2d_gpu; the starting and ending index for the inner loop execution in create_xgrid_2dx2d_gpu; and useful array indices used when populating arrays that hold the exchange grid information.
+
+$${\color{#fc6c85}\large{\<\>\<\>\<\>}}$$
+
+## [Get_upbound_nxcells_2dx2d_gpu algorithm overview](#get-upbound-algorithm-overview)
+
+$$\color{#fc6c85}\large{\text{\\#pragma acc parallel loop...}}$$<br/> 
 **for each input cell ij1**
 * get input cell vertices, area computed from the cell vertices, cell longitudinal “center”, and leftmost (lon_min), rightmost (lon_max), bottomost (lat_min), and topmost (lat_max) coordinate values of the cell.
-    \#pragma acc loop reduction… <br/>
-    **for each output cell _ij2_**
-    * get ij2 cell information (same as above) for output cell stored in the output_grid_cells struct compare input and output cell vertices to see if cells overlap. 
+    <br/><br/>$$\color{#fc6c85}\large{\text{\\#pragma acc parallel loop...}}$$<br/> 
+    **for each output cell ij2**
+    * get ij2 cell information (same as above) stored in the output_grid_cells struct 
+    * compare input and output cell vertices to see if cells overlap LINK. 
     * if cells meet the overlap criteria
         * increment upbound_nxcells
         * increment the count of exchange grid cells created from input cell ij1 (i_approx_xcells_per_ij1)
         * keep track of the first output cell ij2 that overlaps with input cell ij1 (ij2_min)
         * keep track of the last output cell ij2 that overlaps with input cell ij1 (ij2_max)
-Store the last three values for each input grid cell <br/>
-return upbound_nxcells
+
+* Store information: $$\space$$ approx_nxcells_per_ij1[ij1] = i_approx_xcells_per_ij1, $$\space$$ ij2_start[ij1] = ij2_min, $$\space$$ ij2_end[ij1] = ij2_max  <br/>
+
+return upbound_nxcells;
 
 $${\color{#fc6c85}\large{\<\>\<\>\<\>}}$$
 
-## [Create xgrid 2dx2d gpu](#create-xgrid)
-**for each input cell _ij1_** 
+## [Create xgrid 2dx2d gpu algorithm overview](#create-xgrid-algorithm)
+$$\color{#fc6c85}\large{\text{\\#pragma acc parallel loop...}}$$<br/> 
+**for each input cell ij1**
+* int ixcell=0: initialize ixcell that will keep track of the number of exchange grid cells formed from cell ij1 
 * get cell information (as listed in get_upbound_nxcells)
-* compute the index of the first exchange grid cell resulting from ij1 (approx_nxcells_b4_ij1)<br/>
-    **for each output cell _ij2_ ranging from _ij2_start[ij1]_ to _ij2_end[ij1]_**
+* compute approx_nxcells_b4_ij1.  This value is the array index of the first exchange grid cell formed from ij1 and is the
+ cumulative sum of approx_nxgrid_per_ij1 values over all cells before ij1.
+    <br/><br/>$$\color{#fc6c85}\large{\text{\\#pragma acc parallel seq...}}$$<br/>
+    **for each output cell ij2 where ij2_start[ij1] $$\le$$ ij2 $$\le$$ ij2_end[ij1]**
     * get ij2 cell information from output_grid_cell struct
     * if cells meet the overlap criteria 
-        * get the vertices and the area of the overlapping polygon 
-        * if the area of the exchange grid cell is larger than the threshold
-            * store in temporary arrays
-            * store exchange grid cell area 
-            * store parent cell indices
+        * [clip_2dx2d_gpu](https://github.com/NOAA-GFDL/FRE-NCtools/blob/main/tools/libfrencutils_acc/create_xgrid_utils_acc.c#L186-L188): get exchange grid cell vertices 
+        * [poly_area_gpu](https://github.com/NOAA-GFDL/FRE-NCtools/blob/main/tools/libfrencutils_acc/general_utils_acc.c#L295): get exchange grid cell area
+        * if the area of the exchange grid cell is larger than [AREA_RATIO_THRESH](https://github.com/NOAA-GFDL/FRE-NCtools/blob/main/tools/libfrencutils_acc/parameters.h#L25)
+            * store exchange grid cell area: $$\space$$ store_xcell_area[approx_nxcells_b4_ij1+ixcell] = xcell_area  
+            * store input parent cell index: $$\space$$ parent_input_index[approx_nxcells_b4_ij1+ixcell]  = ij1
+            * store output parent cell idnex: $$\space$$ parent_output_index[approx_nxcells_b4_ij1+ixcell] = ij2
+            * ixcell++
+
+return nxgrid;
 
 $${\color{#fc6c85}\large{\<\>\<\>\<\>}}$$
+
+## [Additional information](#additional-information)
+
+
 
 For conservative second order, centroid values for the exchange grid, information to compute the input cell centroid values 
 copy only exchange grid data in the temporary arrays to interp struct compute the centroid distance (differences) between input and exchange grid.
