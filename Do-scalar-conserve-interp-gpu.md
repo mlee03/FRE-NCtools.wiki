@@ -11,7 +11,6 @@ $${\color{#fc6c85}\large{\<\>\<\>\<\>}}$$
 
 ## [Interp_data_order1(2)](#interp-data)
 
-The function [interp_data_order1](https://github.com/NOAA-GFDL/FRE-NCtools/blob/main/tools/fregrid_acc/conserve_interp_acc.c#L672) for the first order scheme and [interp_data_order2](https://github.com/NOAA-GFDL/FRE-NCtools/blob/main/tools/fregrid_acc/conserve_interp_acc.c#L708) for the second order scheme finally remaps the data following the equation specified in the [[Exchange grid | exchange-grid#remapping]] page.  
-Input data is transferred to the GPU before executing the loop over each exchange grid cell.  The [atomic update](https://github.com/NOAA-GFDL/FRE-NCtools/blob/main/tools/fregrid_acc/conserve_interp_acc.c#L699-L702) usage resolves the race condition resulting from more than one input grid cells overlapping with the output grid cell.
+The function [interp_data_order1](https://github.com/NOAA-GFDL/FRE-NCtools/blob/main/tools/fregrid_acc/conserve_interp_acc.c#L672) for the first order scheme and [interp_data_order2](https://github.com/NOAA-GFDL/FRE-NCtools/blob/main/tools/fregrid_acc/conserve_interp_acc.c#L708) for the second order scheme finally remaps the data following the equation specified in the [[Exchange grid | exchange-grid#remapping]] page.  Input data is transferred to the GPU before executing the loop over each exchange grid cell.  The [atomic update](https://github.com/NOAA-GFDL/FRE-NCtools/blob/main/tools/fregrid_acc/conserve_interp_acc.c#L699-L702) usage resolves the race condition resulting from more than one input grid cells overlapping with the output grid cell.
 
 $${\color{#fc6c85}\large{\<\>\<\>\<\>}}$$
