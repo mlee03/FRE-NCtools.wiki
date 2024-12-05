@@ -1,9 +1,9 @@
 ## [Exchange grid definition](#exchange-grid-definition)
-The most computationally intensive component of conservative remapping is the exchange grid creation.  The exchange grid consists of cells formed from the overlap between the input (source) and output (target) grid.  
+The most computationally intensive component of conservative remapping is the exchange grid creation.  The exchange grid consists of cells formed from the overlap between the input and output grid.  
 <p align="center">
 <img margin-left="auto" margin-right="auto" src="https://github.com/mlee03/FRE-NCtools/blob/wiki_test/.github/exchange_grid_picture.png">
 </p>
-In the figure above where the black squares are the output grid cells and the pink squares are the input grid cells, the colored polygons formed by the overlapping input and output grid cells are the exchange grid cells.  Fregrid_gpu, as with fregrid, works with exchange grid cells that have up to 8 vertices and can handle commonly used grids such at cubed-sphere, latxlon, and tripolar.
+In the figure above where the black squares represent the output grid cells and the pink squares for the input grid cells, the colored polygons formed by the overlapping input and output grid cells are the exchange grid cells.  Fregrid_gpu, as with fregrid, supports exchange grid cells that have up to 8 vertices and can handle commonly used grids such at cubed-sphere, latxlon, and tripolar.
 
 $${\color{#fc6c85}\large{\<\>\<\>\<\>}}$$
 
