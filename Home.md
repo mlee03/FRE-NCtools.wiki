@@ -9,7 +9,7 @@ The main program is defined in [fregrid_gpu.c](https://github.com/NOAA-GFDL/FRE-
 
 $${\color{#fc6c85}\large{\<\>\<\>\<\>}}$$
 
-This Wiki details key conservative remapping concepts and algorithms in fregrid_gpu; and is divided into following sections:
+This Wiki details key conservative remapping concepts and algorithms in fregrid_gpu, and is organized into the following sections:
 
 * [[Exchange grid]] 
 * [[Setup conserve interp gpu]] 
