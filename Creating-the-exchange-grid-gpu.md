@@ -5,18 +5,20 @@ $${\color{#fc6c85}\large{\<\>\<\>\<\>}}$$
 
 ## [Get_upbound_nxcells_2dx2d_gpu algorithm overview](#get-upbound-algorithm-overview)
 
-$$\color{#fc6c85}\large{\text{\\#pragma acc parallel loop reduction(sum:upboundnxcells) reduction(min:ij2_min) reduction(max:ij2_max)...}}$$<br/> 
+$$\color{#fc6c85}\large{\text{\\#pragma acc data present/copy/copyin/copyout ...}}$$<br/> 
+$$\color{#fc6c85}\large{\text{\\#pragma acc parallel loop reduction(sum:upbound\\_nxcells) ...}}$$<br/> 
 **for each input cell ij1**
 * get input cell vertices, area computed from the cell vertices, cell longitudinal “center”, and leftmost (lon_min), rightmost (lon_max), bottomost (lat_min), and topmost (lat_max) coordinate values of the cell.
-    <br/><br/>$$\color{#fc6c85}\large{\text{\\#pragma acc parallel loop...}}$$<br/> 
+    <br/><br/>$$\color{#fc6c85}\large{\text{\\#pragma acc parallel loop reduction(+:upbound\\_nxcells) reduction(min:ij2\\_min)}}$$
+    $$\color{#fc6c85}\large{\text{\qquad\qquad\qquad\qquad\qquad\qquad\qquad reduction(max:ij2\\_max) reduction(+:i\\_approx\\_xcells\\_per\\_ij1...)}}$$<br/> 
     **for each output cell ij2**
     * get ij2 cell information (same as above) stored in the output_grid_cells struct 
     * check if cells overlap as visually explained [[here | create-the-xgrid-additional-information]]. 
     * if cells overlap 
         * upbound_nxcells++
-        * increment the count of exchange grid cells created from input cell ij1 (i_approx_xcells_per_ij1++)
-        * keep track of the first output cell ij2 that overlaps with input cell ij1 ij2_min = min(ij2_min, ij2)
-        * keep track of the last output cell ij2 that overlaps with input cell ij1 (ij2_max = max(ij2_max, ij2)
+        * i_approx_xcells_per_ij1++ : increment the count of exchange grid cells created from input cell ij1 
+        * ij2_min = min(ij2_min, ij2: keep track of the first output cell ij2 that overlaps with input cell ij1 
+        * ij2_max = max(ij2_max, ij: keep track of the last output cell ij2 that overlaps with input cell ij1 
 
 * Store information: $$\space$$ approx_nxcells_per_ij1[ij1] = i_approx_xcells_per_ij1, $$\space$$ ij2_start[ij1] = ij2_min, $$\space$$ ij2_end[ij1] = ij2_max  <br/>
 
@@ -25,6 +27,7 @@ return upbound_nxcells;
 $${\color{#fc6c85}\large{\<\>\<\>\<\>}}$$
 
 ## [Create xgrid 2dx2d gpu algorithm overview](#create-xgrid-algorithm)
+$$\color{#fc6c85}\large{\text{\\#pragma acc data present/copy/copyin/copyout ...}}$$<br/> 
 $$\color{#fc6c85}\large{\text{\\#pragma acc parallel loop...}}$$<br/> 
 **for each input cell ij1**
 * int ixcell=0: initialize ixcell that will keep track of the number of exchange grid cells formed from cell ij1 
