@@ -14,15 +14,15 @@ $${\color{#fc6c85}\large{\<\>\<\>\<\>}}$$
 
 ## [Setup_conserve_interpu_gpu algorithm overview](#algorithm-overview)
 
-**for each output grid tile otile**  
+**for each output grid tile (otile)**  
 * [copy_grid_to_device_gpu](https://github.com/NOAA-GFDL/FRE-NCtools/blob/main/tools/fregrid_acc/interp_utils_acc.c#L30): 
-copy longitudinal and latitudinal grid points for output otile to GPU 
+copy longitudinal and latitudinal grid points for otile to GPU 
 * [get_grid_cell_struct_gpu](https://github.com/NOAA-GFDL/FRE-NCtools/blob/main/tools/libfrencutils_acc/create_xgrid_utils_acc.c#L646-L647):
-compute output grid cell vertices, area, longitudinal "center" leftmost (lon_min), rightmost (lon_max), bottommost (lat_min), and topmost (lat_max) vertices; and store information in the output_grid_cells struct.  This struct is used to check if the input and output grid cells for computational efficiency.  Such information is generated on-the-fly for the input grid.  
+compute output grid cell vertices, area, longitudinal "center" leftmost (lon_min), rightmost (lon_max), bottommost (lat_min), and topmost (lat_max) vertices; and store in the output_grid_cells struct.  This struct is used to check if the input and output grid cells for computational efficiency.  Such information is generated on-the-fly for the input grid.  
 
-    **for each input grid tile itile**
+    **for each input grid tile (itile)**
     * [copy_grid_to_device_gpu](https://github.com/NOAA-GFDL/FRE-NCtools/blob/main/tools/fregrid_acc/interp_utils_acc.c#L30): 
-copy longitudinal and latitudinal grid points for input itile to GPU 
+copy longitudinal and latitudinal grid points for itile to GPU 
     * [get_input_grid_mask_gpu](https://github.com/mlee03/FRE-NCtools/blob/master/tools/fregrid_acc/conserve_interp_acc.c#L635-L638):
 compute input grid cell mask on GPU.  Input cell with mask value of 0 will be skipped during exchange grid generation.  
     *   [create_upbound_nxcells_arrays_on_device_acc](https://github.com/NOAA-GFDL/FRE-NCtools/blob/main/tools/libfrencutils_acc/create_xgrid_acc.c#L34-L41): create arrays approx_nxcells_per_ij1, ij2_start, and ij2_end on device.  These arrays will respectively hold the approximate number of exchange grid cells generated from parent input cell ij1, the first output cell index that overlaps with parent cell ij1, and the last output cell index that overlaps with parent cell ij1.  
@@ -31,6 +31,6 @@ compute input grid cell mask on GPU.  Input cell with mask value of 0 will be sk
     * [delete input array pointers on device](https://github.com/NOAA-GFDL/FRE-NCtools/blob/main/tools/fregrid_acc/conserve_interp_acc.c#L129-L131)
 * [delete output array pointers on device](https://github.com/NOAA-GFDL/FRE-NCtools/blob/main/tools/fregrid_acc/conserve_interp_acc.c#L135-L136):  only the Interp struct remains on the device now. 
 * [write_remap_file](https://github.com/NOAA-GFDL/FRE-NCtools/blob/main/tools/fregrid_acc/conserve_interp_acc.c#L253-L254) : update Interp struct on CPU and write remap file.
-* [check_area_conservation](https://github.com/NOAA-GFDL/FRE-NCtools/blob/main/tools/fregrid_acc/conserve_interp_acc.c#L415-L416): check to see if the exchange grid covers the entire output grid to within a tolerance if the CHECK_CONSERVE flag has been set 
+* [check_area_conservation](https://github.com/NOAA-GFDL/FRE-NCtools/blob/main/tools/fregrid_acc/conserve_interp_acc.c#L415-L416): check to see if the exchange grid covers the entire output grid to within a tolerance.  Conservation is only check if the user specifies the --check_conserve as part of the command line argument.
 
 $${\color{#fc6c85}\large{\<\>\<\>\<\>}}$$
