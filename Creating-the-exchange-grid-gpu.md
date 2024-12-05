@@ -1,22 +1,22 @@
 ## [Creating the exchange grid](#creating-the-exchange-grid)
-The get_upbound_nxcells_2dx2d_gpu function needs to be called before create_xgrid_2dx2d_gpu.  Get_upbound_nxcells_2dx2d_gpu provides the size of the arrays that need to be malloc-ed for create_xgrid_2dx2d_gpu; the starting and ending index for the inner loop execution in create_xgrid_2dx2d_gpu; and array indices for storing exchange grid information.
+The [get_upbound_nxcells_2dx2d_gpu](https://github.com/NOAA-GFDL/FRE-NCtools/blob/main/tools/libfrencutils_acc/create_xgrid_acc.c#L34-L41) function needs to be called before [create_xgrid_2dx2d_conserve1_gpu](https://github.com/NOAA-GFDL/FRE-NCtools/blob/main/tools/libfrencutils_acc/create_xgrid_acc.c#L135-L143) or [create_xgrid_2dx2d_conserve2_gpu](https://github.com/NOAA-GFDL/FRE-NCtools/blob/main/tools/libfrencutils_acc/create_xgrid_acc.c#L283-L292).  Get_upbound_nxcells_2dx2d_gpu provides the size of the arrays that need to be malloc-ed for create_xgrid_2dx2d_gpu; the starting and ending index for the inner loop execution in create_xgrid_2dx2d_gpu; and array indices for storing exchange grid information.
 
 $${\color{#fc6c85}\large{\<\>\<\>\<\>}}$$
 
 ## [Get_upbound_nxcells_2dx2d_gpu algorithm overview](#get-upbound-algorithm-overview)
 
-$$\color{#fc6c85}\large{\text{\\#pragma acc parallel loop...}}$$<br/> 
+$$\color{#fc6c85}\large{\text{\\#pragma acc parallel loop reduction(sum:upboundnxcells) reduction(min:ij2_min) reduction(max:ij2_max)...}}$$<br/> 
 **for each input cell ij1**
 * get input cell vertices, area computed from the cell vertices, cell longitudinal “center”, and leftmost (lon_min), rightmost (lon_max), bottomost (lat_min), and topmost (lat_max) coordinate values of the cell.
     <br/><br/>$$\color{#fc6c85}\large{\text{\\#pragma acc parallel loop...}}$$<br/> 
     **for each output cell ij2**
     * get ij2 cell information (same as above) stored in the output_grid_cells struct 
-    * compare input and output cell vertices to see if cells overlap LINK. 
-    * if cells meet the overlap criteria
+    * check if cells overlap as visually explained [[here | create-the-xgrid-additional-information]]. 
+    * if cells overlap 
         * upbound_nxcells++
-        * increment the count of exchange grid cells created from input cell ij1 (i_approx_xcells_per_ij1)
-        * keep track of the first output cell ij2 that overlaps with input cell ij1 (ij2_min)
-        * keep track of the last output cell ij2 that overlaps with input cell ij1 (ij2_max)
+        * increment the count of exchange grid cells created from input cell ij1 (i_approx_xcells_per_ij1++)
+        * keep track of the first output cell ij2 that overlaps with input cell ij1 ij2_min = min(ij2_min, ij2)
+        * keep track of the last output cell ij2 that overlaps with input cell ij1 (ij2_max = max(ij2_max, ij2)
 
 * Store information: $$\space$$ approx_nxcells_per_ij1[ij1] = i_approx_xcells_per_ij1, $$\space$$ ij2_start[ij1] = ij2_min, $$\space$$ ij2_end[ij1] = ij2_max  <br/>
 
