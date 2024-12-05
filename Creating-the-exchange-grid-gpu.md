@@ -1,5 +1,5 @@
 ## [Creating the exchange grid](#creating-the-exchange-grid)
-Get_upbound_nxcells_2dx2d_gpu needs to be called before create_xgrid_2dx2d_gpu.  This function provides the size of the arrays that need to be malloc-ed for create_xgrid_2dx2d_gpu; the starting and ending index for the inner loop execution in create_xgrid_2dx2d_gpu; and useful array indices used when populating arrays that hold the exchange grid information.
+The get_upbound_nxcells_2dx2d_gpu function needs to be called before create_xgrid_2dx2d_gpu.  Get_upbound_nxcells_2dx2d_gpu provides the size of the arrays that need to be malloc-ed for create_xgrid_2dx2d_gpu; the starting and ending index for the inner loop execution in create_xgrid_2dx2d_gpu; and array indices for storing exchange grid information.
 
 $${\color{#fc6c85}\large{\<\>\<\>\<\>}}$$
 
