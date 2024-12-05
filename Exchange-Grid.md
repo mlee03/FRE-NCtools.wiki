@@ -18,7 +18,7 @@ The second order remapping scheme
 ```math
 v_j = \sum_i w_{ij}\space(v_i + \nabla v_i \dot dr_{ij}) 
 ```
-takes into account the first order term in the series expansion where $$\nabla v_i$$ is the gradient of $$v_i$$ and $$dr_{ij}$$ is the differences betweeen centroid points for input cell $$i$$ and exchange cell $$ij$$. Second order remapping takes longer than first order remapping because of the additional computations required for the centroids.
+takes into account the first order term in the series expansion where $$\nabla v_i$$ is the gradient of $$v_i$$ and $$dr_{ij}$$ is the difference betweeen centroid points for input cell $$i$$ and exchange cell $$ij$$. Second order remapping requires centroid-related computations and will have longer runtime.
 
 $${\color{#fc6c85}\large{\<\>\<\>\<\>}}$$
 
