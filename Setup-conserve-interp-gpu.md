@@ -32,6 +32,6 @@ compute input grid cell mask on GPU.  Input cell with mask value of 0 will be sk
     * [delete input array pointers on device](https://github.com/NOAA-GFDL/FRE-NCtools/blob/main/tools/fregrid_acc/conserve_interp_acc.c#L129-L131)
 * [delete output array pointers on device](https://github.com/NOAA-GFDL/FRE-NCtools/blob/main/tools/fregrid_acc/conserve_interp_acc.c#L135-L136):  only the Interp struct remains on the device now. 
 * [write_remap_file](https://github.com/NOAA-GFDL/FRE-NCtools/blob/main/tools/fregrid_acc/conserve_interp_acc.c#L253-L254) : update Interp struct on CPU and write remap file.
-* [check_area_conservation](https://github.com/NOAA-GFDL/FRE-NCtools/blob/main/tools/fregrid_acc/conserve_interp_acc.c#L415-L416): check to see if the exchange grid covers the entire output grid to within a tolerance.  Conservation is only check if the user specifies the --check_conserve as part of the command line argument.
+* [check_area_conservation](https://github.com/NOAA-GFDL/FRE-NCtools/blob/main/tools/fregrid_acc/conserve_interp_acc.c#L415-L416): check to see if the exchange grid covers the entire output grid to within a tolerance.  Conservation is checked if the user specifies the --check_conserve as an input argument.
 
 $${\color{#fc6c85}\large{\<\>\<\>\<\>}}$$
