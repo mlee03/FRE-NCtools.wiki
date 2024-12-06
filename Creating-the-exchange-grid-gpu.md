@@ -31,13 +31,14 @@ $$\color{#fc6c85}\large{\text{\\#pragma acc data present/copy/copyin/copyout ...
 $$\color{#fc6c85}\large{\text{\\#pragma acc parallel loop...}}$$<br/> 
 **for each input cell ij1**
 * int ixcell=0: initialize ixcell that will keep track of the number of exchange grid cells formed from cell ij1 
-* get cell information (as listed in get_upbound_nxcells)
-* compute approx_nxcells_b4_ij1.  This value is the array index of the first exchange grid cell formed from ij1 and is the
+* get input cell information (as listed in get_upbound_nxcells)
+* compute approx_nxcells_b4_ij1.  This value is approximate to the array index of the first exchange grid cell formed from ij1 and is the
  cumulative sum of approx_nxgrid_per_ij1 values over all cells before ij1.
     <br/><br/>$$\color{#fc6c85}\large{\text{\\#pragma acc parallel seq...}}$$<br/>
     **for each output cell ij2 where ij2_start[ij1] $$\le$$ ij2 $$\le$$ ij2_end[ij1]**
     * get ij2 cell information from output_grid_cell struct
-    * if cells meet the overlap criteria 
+    * check if cells overlap ([[see diagram | create-the-xgrid-additional-information]])
+    * if cells overlap 
         * [clip_2dx2d_gpu](https://github.com/NOAA-GFDL/FRE-NCtools/blob/main/tools/libfrencutils_acc/create_xgrid_utils_acc.c#L186-L188): get exchange grid cell vertices 
         * [poly_area_gpu](https://github.com/NOAA-GFDL/FRE-NCtools/blob/main/tools/libfrencutils_acc/general_utils_acc.c#L295): get exchange grid cell area
         * if the area of the exchange grid cell is larger than [AREA_RATIO_THRESH](https://github.com/NOAA-GFDL/FRE-NCtools/blob/main/tools/libfrencutils_acc/parameters.h#L25)
@@ -51,13 +52,11 @@ return nxgrid;
 $${\color{#fc6c85}\large{\<\>\<\>\<\>}}$$
 
 ## [Additional information](#additional-information)
-The number of exchange grid cells approximated from get_upbound_nxcells_2dx2d_gpu will be an upper bound to the actual number nxgrid.  Get_upbound_nxcells_2dx2d_gpu only checks to see if the input and output grid cells overlap.  It does not check to see if the overlapping area is significant enough and is above the threshold set as AREA_RATIO_THRESH.  Thus not all exchange grid cells counted in upbound_nxgrid_2dx2d_gpu will be considered an exchange in create_xgrid_2dx2d_gpu.          
+The approximated number of exchange grid cells from get_upbound_nxcells_2dx2d_gpu will be an upper bound to the actual nxgrid.  Get_upbound_nxcells_2dx2d_gpu only checks to see if the input and output grid cells overlap and does not check to see if the overlapping area meets the minimal overlap threshold.  Thus not all exchange grid cells counted in upbound_nxgrid_2dx2d_gpu will be considered an exchange in create_xgrid_2dx2d_gpu and an additional routine called [copy_data_to_interp_on_device](https://github.com/NOAA-GFDL/FRE-NCtools/blob/main/tools/libfrencutils_acc/create_xgrid_utils_acc.c#L791-L794) needs to be called to correctly set the data in Interp.   
 
-For the second order conservative method, additional steps to compute the centroid values of the input grid cells and exchange grid cells are required and are not shown in the above outline.
+$${\color{#fc6c85}\large{\<\>\<\>\<\>}}$$
 
-Lastly, exchange grid information are not initially stored in the Interp struct.  Data is temporarily stored in the arrays allocated to be the size of upbound_nxcells and not all array elements hold exchange grid information.  The data needs to be parsed and transferred over to the Interp struct afterwards in the function [copy_data_to_interp_on_device_acc](https://github.com/NOAA-GFDL/FRE-NCtools/blob/main/tools/libfrencutils_acc/create_xgrid_utils_acc.c#L791C6-L794)
-
-Diagram illustrating the overlap conditions as done [here](https://github.com/NOAA-GFDL/FRE-NCtools/blob/main/tools/libfrencutils_acc/create_xgrid_acc.c#L93-L94)
+Diagram illustrating the overlap check as done [here](https://github.com/NOAA-GFDL/FRE-NCtools/blob/main/tools/libfrencutils_acc/create_xgrid_acc.c#L93-L94)
 <p align="center">
 <img margin-left="auto" margin-right="auto" src="https://github.com/mlee03/FRE-NCtools/blob/wiki_test/.github/overlap_pic.png">
 </p>
