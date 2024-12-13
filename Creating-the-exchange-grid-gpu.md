@@ -27,6 +27,7 @@ return upbound_nxcells;
 $${\color{#fc6c85}\large{\<\>\<\>\<\>}}$$
 
 ## [Create_xgrid_2dx2d_gpu](#create-xgrid-algorithm)
+
 $$\color{#fc6c85}\large{\text{\\#pragma acc data present/copy/copyin/copyout ...}}$$<br/> 
 $$\color{#fc6c85}\large{\text{\\#pragma acc parallel loop...}}$$<br/> 
 **for each input cell ij1**
