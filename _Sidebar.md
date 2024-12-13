@@ -25,9 +25,9 @@
 <summary>$$\color{#fc6c85}\mathrm{\large{Creating \space the \space xgrid \space gpu }}$$</summary>
 
 * [[Creating the exchange grid | creating-the-exchange-grid-gpu#creating-the-exchange-grid]]
-* [[Get upbound nxcells 2dx2d gpu | create-the-xgrid-gpu#get-upbound-algorithm-overview]]
-* [[Create xgrid 2dx2d gpu | create-the-xgrid-gpu#create-xgrid-algorithm]]
-* [[Additional information | create-the-xgrid-gpu#additional-information]]
+* [[Get upbound nxcells 2dx2d gpu | creating-the-exchange-gpu#get-upbound-algorithm-overview]]
+* [[Create xgrid 2dx2d gpu | creating-the-exchange-gpu#create-xgrid-algorithm]]
+* [[Additional information | creating-the-exchange-gpu#additional-information]]
 
 </details>
 
