@@ -38,7 +38,7 @@ $$\color{#fc6c85}\large{\text{\\#pragma acc parallel loop...}}$$<br/>
     <br/><br/>$$\color{#fc6c85}\large{\text{\\#pragma acc parallel seq...}}$$<br/>
     **for each output cell ij2 where ij2_start[ij1] $$\le$$ ij2 $$\le$$ ij2_end[ij1]**
     * get ij2 cell information from output_grid_cell struct
-    * check if cells overlap ([[see diagram | create-the-xgrid-additional-information]])
+    * check if cells overlap ([[see diagram | creating-the-exchange-grid#additional-information]])
     * if cells overlap 
         * [clip_2dx2d_gpu](https://github.com/NOAA-GFDL/FRE-NCtools/blob/main/tools/libfrencutils_gpu/create_xgrid_utils_gpu.c#L186-L188): get exchange grid cell vertices 
         * [poly_area_gpu](https://github.com/NOAA-GFDL/FRE-NCtools/blob/main/tools/libfrencutils_gpu/general_utils_gpu.c#L295): get exchange grid cell area
