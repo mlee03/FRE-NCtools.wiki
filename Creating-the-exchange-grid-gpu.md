@@ -13,7 +13,7 @@ $$\color{#fc6c85}\large{\text{\\#pragma acc parallel loop reduction(sum:upbound\
     $$\color{#fc6c85}\large{\text{\qquad\qquad\qquad\qquad\qquad\qquad\qquad reduction(max:ij2\\_max) reduction(+:i\\_approx\\_xcells\\_per\\_ij1...)}}$$<br/> 
     **for each output cell ij2**
     * get ij2 cell information (same as above) stored in the output_grid_cells struct 
-    * check if cells overlap ([[see diagram | create-the-xgrid-additional-information]]) 
+    * check if cells overlap ([[see diagram | creating-the-exchange-grid-gpu#additional-information]]) 
     * if cells overlap 
         * upbound_nxcells++
         * i_approx_xcells_per_ij1++ : increment the count of exchange grid cells created from input cell ij1 
