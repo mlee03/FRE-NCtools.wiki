@@ -1,15 +1,15 @@
 <details>
 <summary>$$\color{#fc6c85}\mathrm{\large{Home}}$$</summary>
 
-* [[Introduction | Home#Introduction]]
-* [[Algorithm Overview | Home#Algorithm]]
+* [[Introduction | Home#introduction]]
+* [[Algorithm Overview | Home#algorithm-overview]]
 </details>
 
 <details>
-<summary>$$\color{#fc6c85}\mathrm{\large{Exchange \space grid}}$$</summary>
+<summary>$$\color{#fc6c85}\mathrm{\large{Creating \space the \space exchange \space grid \space gpu}}$$</summary>
 
-* [[Exchange grid definition | Exchange-grid#exchange-grid-definition]]
-* [[Remapping | Remapping#remapping]]
+* [[Exchange grid definition | Exchange-grid#creating-the-exchange-grid]]
+* [[Remapping | Remapping#r]]
 * [[Additional resources | additiona-resources#additional-resources]]
 </details>
 
