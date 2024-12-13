@@ -17,7 +17,7 @@
 <summary>$$\color{#fc6c85}\mathrm{\large{Setup \space conserve \space interp \space gpu}}$$</summary>
 
 * [[Setup conserve interp gpu | setup-conserve-interp-gpu#setup-conserve-interp-gpu]]
-* [[CPU/GPU algorithm differences | setup-cosnerve-interp-gpu#algorithm-changes]]
+* [[CPU/GPU algorithm differences | setup-conserve-interp-gpu#algorithm-changes]]
 * [[Algorithm overview |setup-conserve-interp-gpu#algorithm-overview]]
 </details>
 
