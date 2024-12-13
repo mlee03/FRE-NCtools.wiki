@@ -22,7 +22,7 @@
 </details>
 
 <details>
-<summary>$$\color{#fc6c85}\mathrm{\large{Creating \space the \space xgrid \space gpu }}$$</summary>
+<summary>$$\color{#fc6c85}\mathrm{\large{Creating \space the \space exchange \space grid \space gpu }}$$</summary>
 
 * [[Creating the exchange grid | creating-the-exchange-grid-gpu#creating-the-exchange-grid]]
 * [[Get_upbound_nxcells_2dx2d_gpu | creating-the-exchange-grid-gpu#get-upbound-algorithm-overview]]
