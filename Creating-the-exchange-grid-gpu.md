@@ -1,5 +1,5 @@
 ## [Creating the exchange grid](#creating-the-exchange-grid)
-The [get_upbound_nxcells_2dx2d_gpu](https://github.com/NOAA-GFDL/FRE-NCtools/blob/main/tools/libfrencutils_acc/create_xgrid_acc.c#L34-L41) function needs to be called before [create_xgrid_2dx2d_conserve1_gpu](https://github.com/NOAA-GFDL/FRE-NCtools/blob/main/tools/libfrencutils_acc/create_xgrid_acc.c#L135-L143) or [create_xgrid_2dx2d_conserve2_gpu](https://github.com/NOAA-GFDL/FRE-NCtools/blob/main/tools/libfrencutils_acc/create_xgrid_acc.c#L283-L292).  Get_upbound_nxcells_2dx2d_gpu provides the size of the arrays that need to be malloc-ed for create_xgrid_2dx2d_gpu; the starting and ending indices for the inner loop execution in create_xgrid_2dx2d_gpu; and array indices for storing exchange grid information.  The following outlines the algorithm for get_upbound_nxcells_2dx2d_gpu and create_xgrid_2dx2d_order1.  The logic of create_xgrid_2dx2d_order2 is very similar to that in create_xgrid_2dx2d_order1 and contains additional computation for centroid points.  Create_xgrid_2dx2d_oder2 is currently being optimized for better performance and is not outlined here.
+The [get_upbound_nxcells_2dx2d_gpu](https://github.com/NOAA-GFDL/FRE-NCtools/blob/main/tools/libfrencutils_gpu/create_xgrid_gpu.c#L34-L41) function needs to be called before [create_xgrid_2dx2d_conserve1_gpu](https://github.com/NOAA-GFDL/FRE-NCtools/blob/main/tools/libfrencutils_gpu/create_xgrid_gpu.c#L135-L143) or [create_xgrid_2dx2d_conserve2_gpu](https://github.com/NOAA-GFDL/FRE-NCtools/blob/main/tools/libfrencutils_gpu/create_xgrid_gpu.c#L283-L292).  Get_upbound_nxcells_2dx2d_gpu provides the size of the arrays that need to be malloc-ed for create_xgrid_2dx2d_gpu; the starting and ending indices for the inner loop execution in create_xgrid_2dx2d_gpu; and array indices for storing exchange grid information.  The following outlines the algorithm for get_upbound_nxcells_2dx2d_gpu and create_xgrid_2dx2d_order1.  The logic of create_xgrid_2dx2d_order2 is very similar to that in create_xgrid_2dx2d_order1 and contains additional computation for centroid points.  Create_xgrid_2dx2d_oder2 is currently being optimized for better performance and is not outlined here.
 
 $${\color{#fc6c85}\large{\<\>\<\>\<\>}}$$
 
@@ -40,9 +40,9 @@ $$\color{#fc6c85}\large{\text{\\#pragma acc parallel loop...}}$$<br/>
     * get ij2 cell information from output_grid_cell struct
     * check if cells overlap ([[see diagram | create-the-xgrid-additional-information]])
     * if cells overlap 
-        * [clip_2dx2d_gpu](https://github.com/NOAA-GFDL/FRE-NCtools/blob/main/tools/libfrencutils_acc/create_xgrid_utils_acc.c#L186-L188): get exchange grid cell vertices 
-        * [poly_area_gpu](https://github.com/NOAA-GFDL/FRE-NCtools/blob/main/tools/libfrencutils_acc/general_utils_acc.c#L295): get exchange grid cell area
-        * if the area of the exchange grid cell is larger than [AREA_RATIO_THRESH](https://github.com/NOAA-GFDL/FRE-NCtools/blob/main/tools/libfrencutils_acc/parameters.h#L25)
+        * [clip_2dx2d_gpu](https://github.com/NOAA-GFDL/FRE-NCtools/blob/main/tools/libfrencutils_gpu/create_xgrid_utils_gpu.c#L186-L188): get exchange grid cell vertices 
+        * [poly_area_gpu](https://github.com/NOAA-GFDL/FRE-NCtools/blob/main/tools/libfrencutils_gpu/general_utils_gpu.c#L295): get exchange grid cell area
+        * if the area of the exchange grid cell is larger than [AREA_RATIO_THRESH](https://github.com/NOAA-GFDL/FRE-NCtools/blob/main/tools/libfrencutils_gpu/parameters.h#L25)
             * store exchange grid cell area: $$\space$$ store_xcell_area[approx_nxcells_b4_ij1+ixcell] = xcell_area  
             * store input parent cell index: $$\space$$ parent_input_index[approx_nxcells_b4_ij1+ixcell]  = ij1
             * store output parent cell idnex: $$\space$$ parent_output_index[approx_nxcells_b4_ij1+ixcell] = ij2
@@ -53,16 +53,16 @@ return nxgrid;
 $${\color{#fc6c85}\large{\<\>\<\>\<\>}}$$
 
 ## [Additional information](#additional-information)
-The approximated number of exchange grid cells from get_upbound_nxcells_2dx2d_gpu will be an upper bound to the actual nxgrid.  Get_upbound_nxcells_2dx2d_gpu only checks to see if the input and output grid cells overlap and does not check to see if the overlapping area meets the minimal overlap threshold.  Thus not all exchange grid cells counted in upbound_nxgrid_2dx2d_gpu will be considered an exchange in create_xgrid_2dx2d_gpu and an additional routine called [copy_data_to_interp_on_device](https://github.com/NOAA-GFDL/FRE-NCtools/blob/main/tools/libfrencutils_acc/create_xgrid_utils_acc.c#L791-L794) needs to be called to correctly set the data in Interp.   
+The approximated number of exchange grid cells from get_upbound_nxcells_2dx2d_gpu will be an upper bound to the actual nxgrid.  Get_upbound_nxcells_2dx2d_gpu only checks to see if the input and output grid cells overlap and does not check to see if the overlapping area meets the minimal overlap threshold.  Thus not all exchange grid cells counted in upbound_nxgrid_2dx2d_gpu will be considered an exchange in create_xgrid_2dx2d_gpu and an additional routine called [copy_data_to_interp_on_device](https://github.com/NOAA-GFDL/FRE-NCtools/blob/main/tools/libfrencutils_gpu/create_xgrid_utils_gpu.c#L791-L794) needs to be called to correctly set the data in Interp.   
 
 $${\color{#fc6c85}\large{\<\>\<\>\<\>}}$$
 
-Diagram illustrating the overlap check as done [here](https://github.com/NOAA-GFDL/FRE-NCtools/blob/main/tools/libfrencutils_acc/create_xgrid_acc.c#L93-L94)
+Diagram illustrating the overlap check as done [here](https://github.com/NOAA-GFDL/FRE-NCtools/blob/main/tools/libfrencutils_gpu/create_xgrid_gpu.c#L93-L94)
 <p align="center">
 <img margin-left="auto" margin-right="auto" src="https://github.com/mlee03/FRE-NCtools/blob/wiki_test/.github/overlap_pic.png">
 </p>
 
-Diagram illustrating how the rotate variable is used [here](https://github.com/NOAA-GFDL/FRE-NCtools/blob/main/tools/libfrencutils_acc/create_xgrid_acc.c#L93-L94)
+Diagram illustrating how the rotate variable is used [here](https://github.com/NOAA-GFDL/FRE-NCtools/blob/main/tools/libfrencutils_gpu/create_xgrid_gpu.c#L93-L94)
 <p align="center">
 <img margin-left="auto" margin-right="auto" src="https://github.com/mlee03/FRE-NCtools/blob/wiki_test/.github/rotation_pic.png">
 </p>
