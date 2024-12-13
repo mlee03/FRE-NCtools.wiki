@@ -34,7 +34,7 @@
 <details>
 <summary>$$\color{#fc6c85}\mathrm{\large{Do \space scalar \space interp \space gpu}}$$</summary>
 
-* [[Do scalar interp gpu | do-scalar-conserve-interp-gpu#do-scalar-conserve-interp-gpu]]
-* [[Get input area weight | do-scalar-conserve-interp-gpu#get-input-area-weight]]
-* [[Interp data order 1(2) | do-scalar-conserve-interp-gpu#interp-data]]
+* [[Do_scalar_interp_gpu | do-scalar-conserve-interp-gpu#do-scalar-conserve-interp-gpu]]
+* [[Get_input_area_weight | do-scalar-conserve-interp-gpu#get-input-area-weight]]
+* [[Interp_data_order1(2) | do-scalar-conserve-interp-gpu#interp-data]]
 </details>
