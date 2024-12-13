@@ -6,15 +6,15 @@
 </details>
 
 <details>
-<summary>$$\color{#fc6c85}\mathrm{\large{Creating \space the \space exchange \space grid \space gpu}}$$</summary>
+<summary>$$\color{#fc6c85}\mathrm{\large{Exchange \space Grid}}$$</summary>
 
-* [[Exchange grid definition | Exchange-grid#creating-the-exchange-grid]]
-* [[Remapping | Remapping#r]]
-* [[Additional resources | additiona-resources#additional-resources]]
+* [[Exchange grid definition | exchange-grid#exchange-grid-definition]]
+* [[Remapping | exchange-grid#remapping]]
+* [[Additional resources | exchange-grid#additional-resources]]
 </details>
 
 <details>
-<summary>$$\color{#fc6c85}\mathrm{\large{Setup \space conserve \space interp}}$$</summary>
+<summary>$$\color{#fc6c85}\mathrm{\large{Setup \space conserve \space interp \space gpu}}$$</summary>
 
 * [[Setup conserve interp gpu | setup-conserve-interp-gpu#setup-conserve-interp-gpu]]
 * [[CPU/GPU algorithm differences | setup-cosnerve-interp-gpu#algorithm-changes]]
@@ -32,7 +32,7 @@
 </details>
 
 <details>
-<summary>$$\color{#fc6c85}\mathrm{\large{Do \space scalar \space interp}}$$</summary>
+<summary>$$\color{#fc6c85}\mathrm{\large{Do \space scalar \space interp \space gpu}}$$</summary>
 
 * [[Do scalar interp gpu | do-scalar-conserve-interp-gpu#do-scalar-conserve-interp-gpu]]
 * [[Get input area weight | do-scalar-conserve-interp-gpu#get-input-area-weight]]
