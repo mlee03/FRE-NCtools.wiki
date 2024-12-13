@@ -24,7 +24,7 @@ compute output grid cell vertices, area, longitudinal "center" leftmost (lon_min
     **for each input grid tile (itile)**
     * [copy_grid_to_device_gpu](https://github.com/NOAA-GFDL/FRE-NCtools/blob/main/tools/fregrid_gpu/interp_utils_gpu.c#L30): 
 copy longitudinal and latitudinal grid points for itile to GPU 
-    * [get_input_grid_mask_gpu](https://github.com/mlee03/FRE-NCtools/blob/master/tools/fregrid_gpu/conserve_interp_gpu.c#L635-L638):
+    * [get_input_grid_mask_gpu](https://github.com/NOAA-GFDL/FRE-NCtools/blob/main/tools/fregrid_gpu/interp_utils_gpu.c#L77-L78):
 compute input grid cell mask on GPU.  Input cell with mask value of 0 will be skipped during exchange grid generation.  
     *   [create_upbound_nxcells_arrays_on_device_gpu](https://github.com/NOAA-GFDL/FRE-NCtools/blob/main/tools/libfrencutils_gpu/create_xgrid_gpu.c#L34-L41): create arrays approx_nxcells_per_ij1, ij2_start, and ij2_end on device.  These arrays will respectively hold the approximate number of exchange grid cells generated from parent input cell ij1, the first output cell index that overlaps with parent cell ij1, and the last output cell index that overlaps with parent cell ij1.  
     * [[get_upbound_nxcells_2dx2d_gpu | creating-the-exchange-grid-gpu#gget-upbound-algorithm-overview]]  : see link
