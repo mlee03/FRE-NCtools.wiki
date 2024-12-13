@@ -13,7 +13,7 @@ ij2_start[ij1] and end with cell index ij2_end[ij1] to reduce computational time
 
 $${\color{#fc6c85}\large{\<\>\<\>\<\>}}$$
 
-## [Setup_conserve_interpu_gpu algorithm overview](#algorithm-overview)
+## [Algorithm overview](#algorithm-overview)
 
 **for each output grid tile (otile)**  
 * [copy_grid_to_device_gpu](https://github.com/NOAA-GFDL/FRE-NCtools/blob/main/tools/fregrid_acc/interp_utils_acc.c#L30): 
