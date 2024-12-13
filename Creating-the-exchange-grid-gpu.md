@@ -3,7 +3,7 @@ The [get_upbound_nxcells_2dx2d_gpu](https://github.com/NOAA-GFDL/FRE-NCtools/blo
 
 $${\color{#fc6c85}\large{\<\>\<\>\<\>}}$$
 
-## [Get_upbound_nxcells_2dx2d_gpu algorithm overview](#get-upbound-algorithm-overview)
+## [Get_upbound_nxcells_2dx2d_gpu](#get-upbound-algorithm-overview)
 
 $$\color{#fc6c85}\large{\text{\\#pragma acc data present/copy/copyin/copyout ...}}$$<br/> 
 $$\color{#fc6c85}\large{\text{\\#pragma acc parallel loop reduction(sum:upbound\\_nxcells) ...}}$$<br/> 
@@ -26,7 +26,7 @@ return upbound_nxcells;
 
 $${\color{#fc6c85}\large{\<\>\<\>\<\>}}$$
 
-## [Create xgrid 2dx2d gpu algorithm overview](#create-xgrid-algorithm)
+## [Create_xgrid_2dx2d_gpu](#create-xgrid-algorithm)
 $$\color{#fc6c85}\large{\text{\\#pragma acc data present/copy/copyin/copyout ...}}$$<br/> 
 $$\color{#fc6c85}\large{\text{\\#pragma acc parallel loop...}}$$<br/> 
 **for each input cell ij1**
